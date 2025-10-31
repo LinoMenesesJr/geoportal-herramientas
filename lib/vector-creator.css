@@ -1,0 +1,142 @@
+/* lib/vector-creator.css */
+
+.leaflet-control-vector-creator {
+    background-color: #FFFFFF;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+.leaflet-vector-creator-toggle {
+    display: block;
+    padding: 5px 10px;
+    text-decoration: none;
+    color: #333;
+    font-weight: bold;
+    border-radius: 4px;
+}
+
+.leaflet-vector-creator-toggle:hover {
+    background-color: #f0f0f0;
+}
+
+.leaflet-vector-creator-contents {
+    padding: 10px;
+    display: none;
+    min-width: 250px;
+}
+
+.leaflet-control-vector-creator h3 {
+    margin: 0 0 10px 0;
+    padding-bottom: 5px;
+    border-bottom: 1px solid #ddd;
+    font-size: 14px;
+}
+
+.leaflet-vector-creator-actions {
+    margin: 0 0 10px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.leaflet-vector-creator-actions .btn {
+    padding: 6px 10px;
+    font-size: 12px;
+    background-color: #007bff;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    text-align: center;
+}
+
+.leaflet-vector-creator-actions .btn:hover {
+    background-color: #0056b3;
+}
+
+#vector-creator-status {
+    margin-top: 8px;
+    font-style: italic;
+    color: #555;
+    font-size: 12px;
+}
+
+#vector-creator-style-panel {
+    margin-top: 10px;
+    padding: 10px;
+    background: #f9f9f9;
+    border-radius: 4px;
+    border: 1px solid #ddd;
+    display: none;
+}
+
+#vector-creator-style-panel .style-group {
+    margin-bottom: 8px;
+}
+
+#vector-creator-style-panel .style-group label {
+    display: block;
+    margin-bottom: 4px;
+    font-weight: bold;
+    font-size: 12px;
+}
+
+#vector-creator-style-panel .style-group input {
+    width: 100%;
+    padding: 2px;
+    box-sizing: border-box;
+    font-size: 12px;
+}
+
+#vector-creator-style-panel .style-group input[type="range"] {
+    width: 80%;
+    vertical-align: middle;
+}
+
+#vector-creator-style-panel .style-group span {
+    font-size: 12px;
+    margin-left: 5px;
+}
+
+.leaflet-vector-creator-expanded .leaflet-vector-creator-contents {
+    display: block;
+}
+
+/* Modal de metadatos */
+#vector-creator-metadata-modal {
+    display: block !important; /* Forzar visibilidad */
+    position: fixed;
+    z-index: 9999 !important; /* Forzar z-index alto */
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.5);
+    /* Asegurar que sea visible encima de otros elementos */
+}
+
+.vector-creator-modal-content {
+    background-color: white;
+    margin: 10% auto;
+    padding: 20px;
+    width: 400px;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    position: relative; /* Asegura que el contenido esté dentro */
+}
+
+.vector-creator-modal-buttons {
+    margin-top: 20px;
+    text-align: right;
+}
+
+.vector-creator-modal-buttons button {
+    margin-left: 8px;
+    padding: 6px 12px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+#vector-creator-cancel-btn { background-color: #ccc; }
+#vector-creator-confirm-btn { background-color: #4CAF50; color: white; }

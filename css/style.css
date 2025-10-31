@@ -1,0 +1,252 @@
+/* Ajustes para que el mapa no interfiera con Bootstrap */
+body, html {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  overflow: hidden;
+}
+
+/* Contenedor del mapa */
+#map {
+  height: 100vh;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  position: absolute; /* ⭐ Cambiado de relative a absolute */
+  top: 0;
+  left: 0;
+  z-index: 0; /* ⭐ Asegura que esté en el fondo */
+  overflow: hidden;
+  /* ⭐ Asegurar que no haya transformaciones ni transiciones */
+  transform: none !important;
+  -webkit-transform: none !important;
+  -moz-transform: none !important;
+  -ms-transform: none !important;
+  -o-transform: none !important;
+  /* transition: margin-left 0.3s ease; */ /* <-- Comentado para evitar conflictos */
+}
+
+/* Ajustar el mapa cuando cualquier sidebar está visible */
+#map.sidebar-open,
+#map.sidebar-capas-open,
+#map.sidebar-herramientas-open {
+  margin-left: 300px;
+}
+
+/* En pantallas pequeñas */
+@media (max-width: 767px) {
+  #map.sidebar-open,
+  #map.sidebar-capas-open,
+  #map.sidebar-herramientas-open {
+    margin-left: 0;
+  }
+}
+
+/* Sidebar base */
+.sidebar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 300px;
+  height: 100vh;
+  z-index: 1000;
+  overflow-y: auto;
+  transition: transform 0.3s ease;
+  transform: translateX(0);
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  box-shadow: 2px 0 5px rgba(0,0,0,0.1);
+}
+
+/* Ocultar sidebar fuera de la pantalla */
+.sidebar.hidden {
+  transform: translateX(-100%);
+}
+
+/* Sidebar principal */
+.sidebar.main {
+  transform: translateX(0);
+}
+
+.sidebar.main.hidden {
+  transform: translateX(-100%);
+}
+
+/* Sidebar de capas */
+.sidebar.capas {
+  transform: translateX(-100%);
+}
+
+.sidebar.capas.active {
+  transform: translateX(0);
+}
+
+/* Sidebar de herramientas */
+.sidebar.herramientas {
+  transform: translateX(-100%);
+}
+
+.sidebar.herramientas.active {
+  transform: translateX(0);
+}
+
+/* === Estilos para el contenido de los sidebars === */
+
+.sidebar > .sidebar-header {
+  padding: 15px;
+  background: #f8f9fa;
+  border-bottom: 1px solid #e9ecef;
+  font-weight: bold;
+  font-size: 16px;
+}
+
+.sidebar > .sidebar-content {
+  padding: 15px;
+  flex: 1;
+  overflow-y: auto;
+}
+
+/* === Botones generales === */
+
+.btn-tool {
+  display: block;
+  width: 100%;
+  padding: 10px 15px;
+  margin: 8px 0;
+  background: #007bff;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  text-align: left;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.btn-tool:hover {
+  background: #0056b3;
+}
+
+.btn-tool:active {
+  background: #004085;
+}
+
+/* Botones secundarios (deshacer, limpiar, etc.) */
+.btn-secondary {
+  background: #6c757d !important;
+}
+
+.btn-secondary:hover {
+  background: #545b62 !important;
+}
+
+.btn-erase {
+  background: #dc3545 !important;
+}
+
+.btn-erase:hover {
+  background: #c82333 !important;
+}
+
+/* === Estilos para controles de dibujo libre === */
+
+#drawing-controls .control-group {
+  margin-bottom: 12px;
+}
+
+#drawing-controls label {
+  display: block;
+  margin-bottom: 5px;
+  font-weight: 500;
+  font-size: 13px;
+}
+
+#drawing-controls input[type="color"],
+#drawing-controls input[type="range"] {
+  width: 100%;
+  margin-top: 4px;
+}
+
+#drawing-controls input[type="range"] {
+  padding: 0;
+}
+
+/* === Estilos para capas === */
+
+#overlay-control-container label,
+#base-control-container label {
+  display: block;
+  margin: 5px 0;
+  font-size: 14px;
+}
+
+#base-control-container label {
+  font-size: 12px;
+  color: #555;
+}
+
+#overlay-layers-list input[type="checkbox"],
+#base-layers-list input[type="radio"] {
+  margin-right: 8px;
+}
+
+.layer-separator {
+  border: none;
+  border-top: 1px solid #ddd;
+  margin: 10px 0;
+}
+
+.layer-item {
+  display: flex;
+  align-items: center;
+  margin: 6px 0;
+}
+
+.layer-item input[type="checkbox"] {
+  margin-right: 8px;
+}
+
+/* === Botón toggle del sidebar principal === */
+
+#sidebar-toggle {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  z-index: 1001;
+  background: white;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+}
+
+#sidebar-toggle:hover {
+  background: #f0f0f0;
+}
+
+/* === Scroll suave en sidebars === */
+
+.sidebar-content {
+  scrollbar-width: thin;
+  scrollbar-color: #c1c1c1 #f0f0f0;
+}
+
+.sidebar-content::-webkit-scrollbar {
+  width: 8px;
+}
+
+.sidebar-content::-webkit-scrollbar-track {
+  background: #f0f0f0;
+}
+
+.sidebar-content::-webkit-scrollbar-thumb {
+  background-color: #c1c1c1;
+  border-radius: 4px;
+}

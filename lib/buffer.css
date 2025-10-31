@@ -1,0 +1,74 @@
+/* lib/buffer.css */
+
+/* Opcional: Estilo para un panel de controles del buffer en el sidebar */
+.leaflet-control-buffer {
+    background-color: #FFFFFF;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+.leaflet-buffer-toggle {
+    display: block;
+    padding: 5px 10px;
+    text-decoration: none;
+    color: #333;
+    font-weight: bold;
+    border-radius: 4px;
+}
+
+.leaflet-buffer-toggle:hover {
+    background-color: #f0f0f0;
+}
+
+.leaflet-buffer-contents {
+    padding: 10px;
+    display: none;
+    min-width: 250px;
+}
+
+.leaflet-control-buffer h3 {
+    margin: 0 0 10px 0;
+    padding-bottom: 5px;
+    border-bottom: 1px solid #ddd;
+    font-size: 14px;
+}
+
+.leaflet-buffer-actions {
+    margin: 0 0 10px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.leaflet-buffer-actions .btn {
+    padding: 6px 10px;
+    font-size: 12px;
+    background-color: #007bff;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    text-align: center;
+}
+
+.leaflet-buffer-actions .btn:hover {
+    background-color: #0056b3;
+}
+
+#buffer-radius-input {
+    width: 100%;
+    padding: 5px;
+    box-sizing: border-box;
+    font-size: 14px;
+}
+
+#buffer-status {
+    margin-top: 8px;
+    font-style: italic;
+    color: #555;
+    font-size: 12px;
+}
+
+.leaflet-buffer-expanded .leaflet-buffer-contents {
+    display: block;
+}
